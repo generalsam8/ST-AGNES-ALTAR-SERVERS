@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Great Altar Servers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* CHANGE THIS: Add .jpg or .png or .jpeg after altar-servers */
+      background-image: url('/pictures/altar-serversguy.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+    
+    /* Gold floating crosses animation */
+   .cross-bg {
+      position: absolute;
+      color: rgba(251, 191, 36, 0.18);
+      font-size: 20px;
+      animation: float 20s infinite linear;
+      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+      z-index: 1;
+    }
+    
+   .cross-bg:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; font-size: 16px; }
+   .cross-bg:nth-child(2) { top: 20%; left: 80%; animation-delay: 3s; font-size: 24px; }
+   .cross-bg:nth-child(3) { top: 60%; left: 15%; animation-delay: 6s; font-size: 18px; }
+   .cross-bg:nth-child(4) { top: 80%; left: 70%; animation-delay: 9s; font-size: 22px; }
+   .cross-bg:nth-child(5) { top: 40%; left: 90%; animation-delay: 12s; font-size: 14px; }
+   .cross-bg:nth-child(6) { top: 75%; left: 5%; animation-delay: 15s; font-size: 20px; }
+    
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+    
+    /* Blessing names floating */
+   .blessing-name {
+      position: absolute;
+      color: rgba(251, 191, 36, 0.15);
+      font-size: 26px;
+      font-weight: 700;
+      animation: drift 25s infinite ease-in-out;
+      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 0 25px rgba(251, 191, 36, 0.3);
+      z-index: 1;
+    }
+    
+   .blessing-name:nth-child(7) { top: 25%; left: 20%; animation-delay: 0s; }
+   .blessing-name:nth-child(8) { top: 55%; left: 75%; animation-delay: 8s; }
+   .blessing-name:nth-child(9) { top: 70%; left: 30%; animation-delay: 16s; }
+    
+    @keyframes drift {
+      0%, 100% { transform: translateX(0) translateY(0); opacity: 0.4; }
+      50% { transform: translateX(20px) translateY(-20px); opacity: 0.7; }
+    }
+    
+    #mainForm, #successMsg {
+      animation: slideUp 0.6s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    button[type="submit"] {
+      box-shadow: 0 4px 30px rgba(251, 191, 36, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    button[type="submit"]:hover {
+      box-shadow: 0 6px 40px rgba(251, 191, 36, 0.7);
+      transform: translateY(-2px);
+    }
+    
+    button[type="submit"]:active {
+      transform: scale(0.97) translateY(0);
+    }
+    
+    input:focus, textarea:focus {
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+      background: rgba(255, 255, 255, 0.25);
+    }
+    
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  
+  
+  <!-- Gold floating crosses -->
+  <div class="cross-bg">✝</div>
+  <div class="cross-bg">✝</div>
+  <div class="cross-bg">✝</div>
+  <div class="cross-bg">✝</div>
+  <div class="cross-bg">✝</div>
+  <div class="cross-bg">✝</div>
+  
+  <!-- Blessing names floating in background -->
+  <div class="blessing-name">Samuel</div>
+  <div class="blessing-name">Josiah</div>
+  <div class="blessing-name">Innocent</div>
+  
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-gradient-to-br from-black/80 via-[#1a0b2e]/70 to-black/80 z-0"></div>
+  
+  <!-- Main Container -->
+  <div class="relative z-10 w-full max-w-md">
+    
+    <!-- NAMES IN STRAIGHT LINE - VERY VISIBLE -->
+    <div class="text-center mb-8">
+      <h2 class="text-amber-400 text-2xl md:text-3xl font-bold tracking-widest drop-shadow-2xl">
+        SAMUEL ✝ JOSIAH ✝ INNOCENT
+      </h2>
+      <p class="text-amber-200 text-sm mt-2 font-semibold tracking-wide">GOD BLESS OUR ALTAR SERVERS</p>
+    </div>
+    
+    <!-- Form Card -->
+    <div id="mainForm" class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border-2 border-amber-400/40 shadow-2xl">
+      <div class="text-center mb-6">
+        <div class="text-5xl text-amber-400 mb-3 animate-pulse">✝</div>
+        <h1 class="text-3xl font-bold text-white">Altar Servers Portal</h1>
+        <p class="text-gray-200 text-sm mt-2">Sign into your account</p>
+      </div>
+      
+      <div class="space-y-5">
+        <!-- Full Name -->
+        <div>
+          <label class="text-gray-200 text-sm font-semibold">Full Name</label>
+          <input id="fullName" type="text" placeholder="Enter your full name" 
+            class="w-full bg-white/20 border-2 border-white/30 text-white py-3.5 px-4 rounded-xl mt-1.5 focus:outline-none focus:border-amber-400 placeholder:text-gray-400 transition">
+          <p id="nameError" class="text-red-300 text-xs mt-1.5 hidden">Please enter your name</p>
+        </div>
+        
+        <!-- Password -->
+        <div>
+          <label class="text-gray-200 text-sm font-semibold">Password</label>
+          <input id="password" type="password" placeholder="Enter password" 
+            class="w-full bg-white/20 border-2 border-white/30 text-white py-3.5 px-4 rounded-xl mt-1.5 focus:outline-none focus:border-amber-400 placeholder:text-gray-400 transition">
+          <p id="passwordError" class="text-red-300 text-xs mt-1.5 hidden">Password must be 4+ characters</p>
+        </div>
+        
+        <!-- Prayer Request -->
+        <div>
+          <label class="text-gray-200 text-sm font-semibold">One thing you are asking God for</label>
+          <textarea id="prayerRequest" rows="3" placeholder="Type your prayer request here..." 
+            class="w-full bg-white/20 border-2 border-white/30 text-white py-3 px-4 rounded-xl mt-1.5 focus:outline-none focus:border-amber-400 placeholder:text-gray-400 resize-none transition"></textarea>
+          <p id="prayerError" class="text-red-300 text-xs mt-1.5 hidden">Please share your prayer request</p>
+        </div>
+        
+        <button id="enterBtn" 
+          class="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-[#1a0b2e] font-bold py-4 rounded-xl mt-6 hover:from-amber-400 hover:to-amber-500 transition text-lg">
+          ENTER SANCTUARY
+        </button>
+      </div>
+      
+      <div class="text-center text-gray-300 text-sm mt-8 pt-6 border-t border-amber-400/20">
+        <p>Serving God with joy 🙏</p>
+      </div>
+    </div>
+    
+    <!-- Success Message -->
+    <div id="successMsg" class="hidden bg-white/10 backdrop-blur-xl p-8 rounded-3xl border-2 border-amber-400/40 text-center shadow-2xl">
+      <div class="text-6xl text-amber-400 mb-4 animate-pulse">✝</div>
+      <h2 class="text-2xl font-bold text-white mb-3">Welcome, Altar Server!</h2>
+      <p class="text-gray-200 mb-5 text-lg leading-relaxed" id="successText"></p>
+      <div class="bg-amber-400/10 border-2 border-amber-400/30 rounded-xl p-4">
+        <p class="text-amber-200 text-sm font-semibold mb-2">YOUR PRAYER REQUEST:</p>
+        <p class="text-white" id="prayerDisplay"></p>
+      </div>
+      <p class="text-amber-300 text-sm mt-6 font-semibold">God bless Samuel, Josiah & Innocent</p>
+    </div>
+    
+  </div>
+
+  <script>
+    const fullName = document.getElementById('fullName');
+    const password = document.getElementById('password');
+    const prayerRequest = document.getElementById('prayerRequest');
+    const enterBtn = document.getElementById('enterBtn');
+    const mainForm = document.getElementById('mainForm');
+    const successMsg = document.getElementById('successMsg');
+    
+    // Church bell sound
+    const bellSound = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU'+Array(1e3).join('123'));
+    bellSound.volume = 0.4;
+
+    enterBtn.addEventListener('click', () => {
+      let valid = true;
+      
+      // Hide all errors first
+      document.querySelectorAll('[id$="Error"]').forEach(el => el.classList.add('hidden'));
+      
+      // Validate Full Name
+      if (fullName.value.trim() === '') {
+        document.getElementById('nameError').classList.remove('hidden');
+        valid = false;
+      }
+      
+      // Validate Password
+      if (password.value.length < 4) {
+        document.getElementById('passwordError').classList.remove('hidden');
+        valid = false;
+      }
+      
+      // Validate Prayer Request
+      if (prayerRequest.value.trim() === '') {
+        document.getElementById('prayerError').classList.remove('hidden');
+        valid = false;
+      }
+      
+      // If all valid, show success
+      if (valid) {
+        bellSound.play().catch(err => console.log('Audio play prevented:', err));
+        
+        mainForm.style.opacity = '0';
+        mainForm.style.transform = 'scale(0.9) translateY(20px)';
+        
+        setTimeout(() => {
+          mainForm.classList.add('hidden');
+          document.getElementById('successText').textContent = `${fullName.value}, may God answer your prayer and bless your service at His altar.`;
+          document.getElementById('prayerDisplay').textContent = prayerRequest.value;
+          successMsg.classList.remove('hidden');
+        }, 400);
+      }
+    });
+    
+    // Enter key submits
+    [fullName, password, prayerRequest].forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          enterBtn.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
